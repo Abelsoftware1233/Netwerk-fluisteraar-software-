@@ -7,7 +7,7 @@
 
 // ─── CONFIG ───────────────────────────────────────────────────────────────────
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'http://localhost:5005/api';
 const POLL_INTERVAL_MS = 15_000; // refresh every 15s
 const DEMO_MODE = false; // set false if backend is running
 
