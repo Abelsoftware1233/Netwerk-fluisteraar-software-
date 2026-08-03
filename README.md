@@ -53,7 +53,7 @@ const DEMO_MODE = true;   // → false voor echte data
 
 ### 4. Open browser
 ```
-http://localhost:5000     # of open index.html direct
+http://localhost:5005     # of open index.html direct
 ```
 
 ---
