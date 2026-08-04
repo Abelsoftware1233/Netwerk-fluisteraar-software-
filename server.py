@@ -229,6 +229,7 @@ if __name__ == "__main__":
     print("║    Network Phone-Home Monitor                ║")
     print("╠══════════════════════════════════════════════╣")
     print(f"║  Monitor available: {str(MONITOR_AVAILABLE):<26}║")
-    print("║  Running on: http://localhost:5005           ║")
+    print("║  Running on: http://87.106.41.140:5005
+           ║")
     print("╚══════════════════════════════════════════════╝")
     app.run(debug=False, host="0.0.0.0", port=5005, threaded=True)
