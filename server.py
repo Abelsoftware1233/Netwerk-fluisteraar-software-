@@ -209,27 +209,24 @@ def stream():
                 current_time = _latest_scan.get("scan_time")
                 running = _scan_running
 
-            payload = json.dumps({
-                "scan_time": current_time,
-                "scan_running": running,
-                "foreign_count": _latest_scan.get("foreign_count", 0),
-                "total_connections": _latest_scan.get("total_connections", 0),
-            })
-            yield f"data: {payload}\n\n"
-            time.sleep(5)
+        payload = json.dumps({
+            "scan_time": current_time,
+            "scan_running": running,
+            "foreign_count": _latest_scan.get("foreign_count", 0),
+            "total_connections": _latest_scan.get("total_connections", 0),
+        })
+        yield f"data: {payload}\n\n"
+        time.sleep(5)
 
     return Response(event_stream(), mimetype="text/event-stream")
 
 
-# ─── ENTRY POINT ──────────────────────────────────────────────────────────────
+# --- ENTRY POINT --------------------------------------------------------
 
 if __name__ == "__main__":
-    print("╔══════════════════════════════════════════════╗")
-    print("║    NETWERKVERKEER FLUISTERAAR v1.0           ║")
-    print("║    Network Phone-Home Monitor                ║")
-    print("╠══════════════════════════════════════════════╣")
-    print(f"║  Monitor available: {str(MONITOR_AVAILABLE):<26}║")
-    print("║  Running on: http://87.106.41.140:5005
-           ║")
-    print("╚══════════════════════════════════════════════╝")
+
+    print("|----------------------------------------------------------|")
+    print(f"|  Monitor available: {str(MONITOR_AVAILABLE):<26}|")
+    print("|  Running on: http://87.106.41.140:5005                   |")
+    print("|----------------------------------------------------------|")
     app.run(debug=False, host="0.0.0.0", port=5005, threaded=True)
